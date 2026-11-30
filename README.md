@@ -65,7 +65,7 @@ After administrator setup, clear the `CINDERWATCH_BOOTSTRAP_*` values from `.env
 
 The Windows endpoint agent runs on the Windows host because Linux containers cannot inspect Windows processes, registry entries or Defender. Use `ENDPOINT_AGENT_URL` for its bridge address. For Ollama on the Docker Desktop host, use `OLLAMA_BASE_URL=http://host.docker.internal:11434`.
 
-The GitHub Docker workflow builds the two application images, starts MongoDB and both applications, and checks the workspace, health endpoints and protected API boundary. Local validation details are in [docs/VALIDATION.md](docs/VALIDATION.md).
+The [verified GitHub Docker run](https://github.com/jainishjain15/cinderwatch/actions/runs/46488771269) built both images, started all three services healthy, passed the workspace and API smoke checks, and completed 64 database-backed tests (one optional model integration skipped). The Docker workflow repeats these checks on future code updates. Local validation details are in [docs/VALIDATION.md](docs/VALIDATION.md).
 
 ## Windows evidence collection
 
