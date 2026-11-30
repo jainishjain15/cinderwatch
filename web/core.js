@@ -1,0 +1,6 @@
+export const escapeHTML = value => String(value ?? '').replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
+export const filterRecords = (records, query = '', severity = '') => records.filter(row => (!severity || row.severity === severity) && JSON.stringify(row).toLowerCase().includes(query.toLowerCase()));
+export const safeURL = value => { try { const url = new URL(value); return ['http:', 'https:'].includes(url.protocol) && !url.username && !url.password ? url.href : null; } catch { return null; } };
+export function distribution(records) { return Object.fromEntries(['critical','high','medium','low'].map(level => [level,records.filter(row => row.severity === level).length])); }
+export function buildMetrics(threats, scans, documents, sessions) { return { total_threats: threats.length, total_scans: scans.length, kb_document_count: documents.length, chat_session_count: sessions, severity_distribution: distribution(threats) }; }
+export function csv(rows) { return rows.map(row => row.map(value => { const text = String(value ?? ''); return '"' + (/^[=+@\-\t\r]/.test(text) ? "'" + text : text).replaceAll('"','""') + '"'; }).join(',')).join('\r\n'); }

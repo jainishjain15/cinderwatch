@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#202823">
+  <meta name="description" content="CinderWatch brings endpoint evidence, threat intelligence and AI-assisted investigation into one security workspace.">
+  <title>CinderWatch · Security operations</title>
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to workspace</a>
+  <aside class="sidebar">
+    <a href="#overview" class="brand"><span class="brandmark">C</span><span>CinderWatch<small>SECURITY OPERATIONS</small></span></a>
+    <div class="workspace-label">WORKSPACE</div>
+    <nav aria-label="Main navigation" id="navigation"></nav>
+    <div class="sidebar-note"><span class="small-label">CONTEXT IS YOUR ADVANTAGE</span><p>Connect the signal.<br>Understand the risk.</p><a href="#assistant">Open investigation desk <span>↗</span></a></div>
+    <div class="profile"><span class="avatar">CW</span><div id="identity">Sample workspace<small>Interactive demonstration</small></div><a href="#settings" aria-label="Workspace settings">⚙</a></div>
+  </aside>
+  <div class="shell">
+    <header class="topbar"><button class="menu-button" aria-label="Toggle navigation" aria-expanded="false">☰</button><span>Workspace <span class="crumb">/</span> <strong id="breadcrumb">Overview</strong></span><div class="top-actions"><span class="mode-label" id="mode-label">DEMO DATA</span><a class="quiet-button" href="#settings" id="connect-link">Connect workspace ↗</a></div></header>
+    <main id="main" tabindex="-1"></main>
+    <footer><span>CinderWatch · Evidence before action.</span><span id="footer-mode">Sample records, no device monitoring.</span></footer>
+  </div>
+  <dialog id="detail-dialog"><div class="dialog-top"><span class="small-label">EVIDENCE RECORD</span><button id="close-dialog" aria-label="Close record">✕</button></div><div id="detail-body"></div></dialog>
+  <div class="toast" role="status" id="toast" hidden></div>
+</body>
+</html>
