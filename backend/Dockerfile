@@ -1,5 +1,8 @@
 FROM python:3.11-slim
 
+LABEL org.opencontainers.image.source="https://github.com/jainishjain15/cinderwatch" \
+      org.opencontainers.image.title="CinderWatch API and browser workspace"
+
 WORKDIR /app
 
 ENV PYTHONDONTWRITEBYTECODE=1

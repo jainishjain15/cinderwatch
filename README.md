@@ -20,6 +20,32 @@ The full application keeps authenticated, tenant-scoped security workflows:
 | Investigation desk | Ask the configured AI provider questions with authorized reference and scan context |
 | Advanced console | Run agent scans, manage imports, inspect source relationships, export full reports, review conversation history and administer accounts |
 
+## Run the published Docker images
+
+Download [docker-compose.registry.yml](docker-compose.registry.yml) and [.env.example](.env.example) into one folder. Copy `.env.example` to `.env`, set a unique `JWT_SECRET_KEY` of at least 32 characters, and run:
+
+```powershell
+docker compose -f docker-compose.registry.yml pull
+docker compose -f docker-compose.registry.yml up -d --no-build --wait --wait-timeout 180
+```
+
+No source download or local build is required. Open http://127.0.0.1:8000/workspace/ for CinderWatch, or http://127.0.0.1:8501 for the advanced console.
+
+| Published image | Package |
+| --- | --- |
+| `ghcr.io/jainishjain15/cinderwatch-api:latest` | [API and browser workspace](https://github.com/users/jainishjain15/packages/container/package/cinderwatch-api) |
+| `ghcr.io/jainishjain15/cinderwatch-console:latest` | [Advanced console](https://github.com/users/jainishjain15/packages/container/package/cinderwatch-console) |
+
+Images target Linux AMD64, including Docker Desktop on Intel/AMD Windows PCs. The workflow publishes images only after build, health, authorization and database integration tests pass. Each release also has an immutable commit tag `sha-<full-commit-id>`; set `CINDERWATCH_IMAGE_TAG` in `.env` to select it instead of `latest`.
+
+For the first account, set the six `CINDERWATCH_BOOTSTRAP_*` fields in `.env` before starting, then run:
+
+```powershell
+docker compose -f docker-compose.registry.yml exec backend python -m backend.app.bootstrap_admin --confirm
+```
+
+Clear the bootstrap fields afterward and recreate the backend using `docker compose -f docker-compose.registry.yml up -d backend`. For stopping or inspecting this deployment, include `-f docker-compose.registry.yml` in every Compose command. Keep named volumes to preserve records and embeddings. AI providers require your own optional server-side credentials.
+
 ## Run the full application
 
 Requirements: Docker Desktop with Compose, or Python 3.11 and MongoDB 7. The browser demonstration requires neither.
