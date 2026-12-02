@@ -44,11 +44,11 @@ jobs:
           for service in backend frontend; do
             if [ "$service" = backend ]; then package=cinderwatch-api; else package=cinderwatch-console; fi
             image="ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/$package"
-            id=$(docker compose images -q "$service")
-            docker tag "$id" "$image:latest"
-            docker tag "$id" "$image:sha-$GITHUB_SHA"
-            docker push "$image:latest"
-            docker push "$image:sha-$GITHUB_SHA"
+            if [ "$service" = backend ]; then
+              docker buildx build --push --provenance=mode=max --platform linux/amd64 -f backend/Dockerfile -t "$image:latest" -t "$image:sha-$GITHUB_SHA" .
+            else
+              docker buildx build --push --provenance=mode=max --platform linux/amd64 -f frontend/Dockerfile -t "$image:latest" -t "$image:sha-$GITHUB_SHA" frontend
+            fi
           done
       - name: Verify deployment from registry images
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
